@@ -1,21 +1,34 @@
+import { useState } from 'react'
+import reactLogo from './assets/react.svg'
+import viteLogo from '/vite.svg'
+import './App.css'
 
-import './App.scss'
-import FileList from './components/FileList'
-import UploadForm from './components/UploadForm'
-import { useRef } from 'react'
 function App() {
-  // FileList 컴포넌트를 제어하기 위한 ref 생성
-  const listRef = useRef(null);
+  const [count, setCount] = useState(0)
 
-  // 업로드 완료 후 FileList의 load() 메서드를 호출해 목록 새로고침
-  const reload = () => listRef.current?.load?.();
   return (
-    <div className='container'>
-      {/* 업로드 폼 (파일 업로드 성공 시 reload 실행) */}
-      <UploadForm onDone={reload} />
-      {/* 간단히 리프레시 하기 위해 ref를 이용한 key 트릭 대신 load 메서드 호출 */}
-      <FileList ref={listRef} />
-    </div>
+    <>
+      <div>
+        <a href="https://vite.dev" target="_blank">
+          <img src={viteLogo} className="logo" alt="Vite logo" />
+        </a>
+        <a href="https://react.dev" target="_blank">
+          <img src={reactLogo} className="logo react" alt="React logo" />
+        </a>
+      </div>
+      <h1>Vite + React</h1>
+      <div className="card">
+        <button onClick={() => setCount((count) => count + 1)}>
+          count is {count}
+        </button>
+        <p>
+          Edit <code>src/App.jsx</code> and save to test HMR
+        </p>
+      </div>
+      <p className="read-the-docs">
+        Click on the Vite and React logos to learn more
+      </p>
+    </>
   )
 }
 

@@ -7,7 +7,7 @@ import {
 } from '@aws-sdk/client-s3';
 
 
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner'; 
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 // presigned URL을 생성하기 위한 유틸 (클라이언트가 직접 S3에 접근할 수 있도록 임시 URL 발급)
 
 
@@ -35,30 +35,30 @@ export const presignPut = (Key, ContentType) =>
     { expiresIn: 300 } // URL 유효시간 60초
   );
 
-  /**
- * presignGet
- * - 파일 다운로드용 presigned URL 발급
- * - 클라이언트가 이 URL을 사용해 S3에서 직접 다운로드 가능
- * 
- * @param {string} Key - 다운로드할 객체의 key
- * @param {number} sec - URL 유효 시간(기본 300초 = 5분)
- * @returns {Promise<string>} presigned URL
- */
+/**
+* presignGet
+* - 파일 다운로드용 presigned URL 발급
+* - 클라이언트가 이 URL을 사용해 S3에서 직접 다운로드 가능
+* 
+* @param {string} Key - 다운로드할 객체의 key
+* @param {number} sec - URL 유효 시간(기본 300초 = 5분)
+* @returns {Promise<string>} presigned URL
+*/
 
-  export const presignGet = (Key, sec = 300) =>
+export const presignGet = (Key, sec = 300) =>
   getSignedUrl(
     s3,
     new GetObjectCommand({ Bucket, Key }),
-    { expiresIn: sec }
+    { expiresIn: 900 }
   );
 
-  /**
- * deleteObject
- * - S3에 저장된 객체 삭제
- * 
- * @param {string} Key - 삭제할 객체의 key
- * @returns {Promise} 삭제 요청 결과
- */
+/**
+* deleteObject
+* - S3에 저장된 객체 삭제
+* 
+* @param {string} Key - 삭제할 객체의 key
+* @returns {Promise} 삭제 요청 결과
+*/
 
-  export const deleteObject = (Key) =>
+export const deleteObject = (Key) =>
   s3.send(new DeleteObjectCommand({ Bucket, Key }));
